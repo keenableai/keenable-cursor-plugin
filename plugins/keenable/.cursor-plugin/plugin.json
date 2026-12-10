@@ -1,8 +1,8 @@
 {
   "name": "keenable",
   "displayName": "Keenable",
-  "version": "1.1.0",
-  "description": "Live web search and clean page extraction for the agent. Keyless by default: no signup, no API key.",
+  "version": "1.2.0",
+  "description": "Live web search, clean page extraction and Live Monitors for the agent. Search and fetch are keyless; monitors need a Keenable API key.",
   "author": {
     "name": "Keenable",
     "email": "ilya.bogin@keenable.ai",
@@ -17,6 +17,7 @@
     "research",
     "content-extraction",
     "keyless",
+    "monitoring",
     "mcp"
   ],
   "logo": "assets/logo.svg"

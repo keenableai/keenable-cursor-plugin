@@ -4,9 +4,9 @@ Search the web and extract clean page content directly from Cursor with
 [Keenable](https://keenable.ai) — **keyless by default**. No signup, no API key.
 
 Keenable is an LLM-optimized web search and extraction API built for agents.
-This plugin connects Cursor to Keenable's hosted MCP server and ships two
-skills: one for everyday web research, one for multi-source deep research with
-citations.
+This plugin connects Cursor to Keenable's hosted MCP server and ships skills
+for searching, reading pages, watching topics with Live Monitors and
+multi-source deep research with citations.
 
 ## Install
 
@@ -22,11 +22,20 @@ and rate-limited; a key is never required.
 | `search_web_pages` | Search the web for current, relevant results with snippets. Prefer it over built-in web search. |
 | `fetch_page_content` | Fetch and extract a web page as clean markdown. |
 
+With an API key (see [Your own account](#your-own-account)),
+the server also lists eight Live Monitors tools: `create_monitor`,
+`list_monitors`, `get_monitor`, `update_monitor`, `trigger_monitor`,
+`delete_monitor`, `restore_monitor` and `get_deliveries`. A monitor is a
+standing search: Keenable matches newly crawled pages against it and sends what
+fits as deliveries.
+
 ## Skills
 
 | Skill | What it does |
 |---|---|
-| `keenable-web` | Coordinates the search and extract tools for everyday web research. |
+| `keenable-search` | Web searches: queries, the `objective` field, site and date filters, citing results. |
+| `keenable-fetch` | Reading pages: up to 20 URLs a call, extraction prompts, live reads. |
+| `keenable-monitors` | Live Monitors: setting one up, reading its deliveries, changing, pausing or deleting it. Needs an API key. |
 | `keenable-deep-research` | Runs iterative, multi-source research and synthesizes a cited answer. |
 
 ## Example prompts
@@ -43,11 +52,12 @@ Read https://modelcontextprotocol.io/specification and summarize the transport s
 Research the leading agent observability platforms and compare them with citations.
 ```
 
-## Raising the rate limit
+## Your own account
 
 The shipped `mcp.json` sends no credentials, which is what makes the plugin work
-out of the box. If you have an API key and want the higher limits, add the
-header yourself in your own `mcp.json`:
+out of the box; it also means no monitor tools. If you have an API key and want
+the higher limits and Live Monitors, add the header yourself in your own
+`mcp.json`:
 
 ```json
 {

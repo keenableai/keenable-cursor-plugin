@@ -7,13 +7,13 @@
   },
   "metadata": {
     "description": "Keenable plugins for Cursor: keyless web search and page extraction.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "keenable",
       "source": "./plugins/keenable",
-      "description": "Live web search and clean page extraction for the agent. Keyless by default: no signup, no API key."
+      "description": "Live web search, clean page extraction and Live Monitors for the agent. Search and fetch are keyless; monitors need a Keenable API key."
     }
   ]
 }

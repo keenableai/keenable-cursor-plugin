@@ -7,7 +7,7 @@ This repository is a Cursor plugin marketplace. It currently holds one plugin:
 
 | Plugin | What it does |
 |---|---|
-| [`keenable`](./plugins/keenable) | `search_web_pages` and `fetch_page_content` over Keenable's hosted MCP server, plus two research skills. |
+| [`keenable`](./plugins/keenable) | `search_web_pages` and `fetch_page_content` over Keenable's hosted MCP server, plus skills for search, fetch, Live Monitors and research. |
 
 ## Layout
 
@@ -17,7 +17,9 @@ plugins/keenable/
 ├── .cursor-plugin/plugin.json    # plugin manifest
 ├── assets/logo.svg               # marketplace logo
 ├── mcp.json                      # MCP server definition
-├── skills/keenable-web/SKILL.md
+├── skills/keenable-search/SKILL.md
+├── skills/keenable-fetch/SKILL.md
+├── skills/keenable-monitors/SKILL.md
 └── skills/keenable-deep-research/SKILL.md
 ```
 
